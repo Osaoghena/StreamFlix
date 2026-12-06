@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>StreamFlix | Movies & More</title>
+  <link rel="stylesheet" href="streaming.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="#" class="logo">STREAMFLIX</a>
+
+  <nav class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#catalog">Movies</a>
+    <a href="#my-list">My List</a>
+  </nav>
+
+  <div class="nav-controls">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search titles..."
+      aria-label="Search movies"
+    >
+
+    <select id="genreFilter" aria-label="Filter by genre">
+      <option value="all">All Genres</option>
+    </select>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">STREAMFLIX ORIGINAL</p>
+      <h1 id="heroTitle">Midnight Circuit</h1>
+      <p class="hero-meta" id="heroMeta">2021 · Sci-Fi</p>
+      <p class="hero-description" id="heroDescription">
+        A courier races through a neon megacity to deliver a memory
+        that could topple a regime.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary" id="heroInfoBtn">
+          <span>ⓘ</span> More Info
+        </button>
+        <a href="#catalog" class="btn btn-secondary">
+          Explore Movies
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-overlay"></div>
+  </section>
+
+  <section class="catalog-section" id="catalog">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">YOUR NEXT FAVORITE</p>
+        <h2>Explore Movies</h2>
+      </div>
+    </div>
+
+    <div id="movieRows"></div>
+
+    <p id="emptyMessage" class="empty-message" hidden>
+      No movies found. Try another search or genre.
+    </p>
+
+  </section>
+</main>
+
+<footer>
+  <a href="#home" class="logo">STREAMFLIX</a>
+  <p>Movie night made easy.</p>
+</footer>
+
+
+<div
+  class="modal"
+  id="movieModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalTitle"
+  aria-hidden="true"
+>
+  <div class="modal-content">
+    <button
+      class="modal-close"
+      id="modalClose"
+      aria-label="Close details"
+    >&times;</button>
+
+    <div class="modal-poster-wrap">
+      <img id="modalPoster" src="" alt="Movie poster">
+    </div>
+
+    <div class="modal-details">
+      <p class="eyebrow">STREAMFLIX MOVIE</p>
+      <h2 id="modalTitle"></h2>
+
+      <div class="modal-meta">
+        <span id="modalYear"></span>
+        <span id="modalGenre"></span>
+      </div>
+
+      <p id="modalDescription"></p>
+
+      <p class="cast-info">
+        <strong>Cast:</strong>
+        <span id="modalCast"></span>
+      </p>
+
+      <button
+        class="btn btn-primary"
+        id="myListBtn"
+      >
+        Add to My List
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="streaming.js"></script>
+</body>
+</html>
