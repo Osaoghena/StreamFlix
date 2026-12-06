@@ -1,0 +1,445 @@
+:root {
+    --background: #090909;
+    --surface: #171717;
+    --text: #ffffff;
+    --muted: #aaaaaa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 18px 5%;
+    background: rgb(32 41 29);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #99BB88;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #dddddd;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #A6FBB2;
+}
+
+.nav-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-controls input,
+.nav-controls select {
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    padding: 11px 13px;
+    border-radius: 5px;
+
+}
+
+.nav-controls input:focus,
+.nav-controls select:focus {
+    border-color: #254636;
+}
+
+.nav-controls select option {
+    background: #222;
+}
+
+.hero {
+    min-height: 540px;
+    height: 72vh;
+    max-height: 720px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    background-color: #161616;
+    background-image:
+
+            linear-gradient(
+                    0deg,
+                    #090909 0%,
+                    transparent 45%
+            ),
+            url("movie-posters/midnight-circuit.jpg");
+    background-size: cover;
+    background-position: center 35%;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 560px;
+    position: relative;
+    z-index: 2;
+    padding-top: 20px;
+}
+
+.eyebrow {
+    color:#ffffff;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.hero-description {
+    color: #ddd;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 460px;
+    margin-bottom: 27px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    padding: 13px 21px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: #AAA583;
+    color: white;
+}
+
+.btn-secondary {
+    color: white;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.catalog-section {
+    padding: 30px 5% 65px;
+    min-height: 300px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.movie-row {
+    margin-bottom: 38px;
+}
+
+.row-title {
+    font-size: 21px;
+    margin-bottom: 17px;
+    font-weight: 700;
+}
+
+.movie-slider {
+    display: flex;
+    gap: 17px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 3px 18px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #444 transparent;
+}
+
+.movie-card {
+    flex: 0 0 175px;
+    cursor: pointer;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.movie-card:hover {
+    transform: scale(1.06);
+    z-index: 2;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.65);
+}
+
+.movie-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    background: #222;
+}
+
+.movie-card-info {
+    padding: 11px;
+}
+
+.movie-card-info h3 {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 5px;
+}
+
+.movie-card-info p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.empty-message {
+    color: #bbb;
+    text-align: center;
+    padding: 60px 15px;
+    font-size: 16px;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    backdrop-filter: blur(6px);
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(170px, 260px) 1fr;
+    gap: 30px;
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #191919;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+    animation: modalAppear 0.2s ease;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.modal-poster-wrap img {
+    width: 100%;
+    border-radius: 7px;
+    display: block;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.modal-details {
+    align-self: center;
+}
+
+.modal-details h2 {
+    font-size: 29px;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.modal-meta {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #bbb;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+#modalDescription {
+    color: #ddd;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.cast-info {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.cast-info strong {
+    color: white;
+}
+
+footer {
+    border-top: 1px solid #252525;
+    padding: 35px 5%;
+    text-align: center;
+    color: #999;
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-controls {
+        width: 100%;
+    }
+
+    .nav-controls input {
+        flex: 1;
+        max-width: none;
+    }
+
+    .hero {
+        height: 570px;
+        background-position: 60% center;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 14px 5%;
+        gap: 13px;
+    }
+
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-controls {
+        gap: 7px;
+    }
+
+    .nav-controls input,
+    .nav-controls select {
+        min-width: 0;
+        width: 50%;
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 500px;
+        height: 65vh;
+        padding: 0 6%;
+        background-position: 58% center;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .catalog-section {
+        padding: 25px 5% 45px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .row-title {
+        font-size: 18px;
+    }
+
+    .movie-slider {
+        gap: 12px;
+    }
+
+    .modal-content {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        gap: 20px;
+        max-width: 420px;
+    }
+
+    .modal-details h2 {
+        font-size: 24px;
+    }
+
+    .modal-details {
+        text-align: left;
+    }
+
+    .modal-details .btn {
+        width: 100%;
+    }
+}
